@@ -1,38 +1,44 @@
 // src/App.jsx
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+
 import Home from "./pages/Home";
-import Login from "./pages/Login";
+import Login from "./pages/Login"; 
 import Menu from "./pages/Menu";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Blogs from "./pages/Blogs";
-import CartPage from "./pages/CartPage.jsx";
+import CartPage from "./pages/CartPage.jsx"; // Asegúrate de que este sea el CartPage.jsx nuevo
 import AdminPanel from "./pages/AdminPanel";
-import Juego from './pages/Juego.jsx';
 import Window from "./components/Window";
-import ArmaTuPizza from "./pages/ArmaTuPizza.jsx";
+import ArmaTuPizza from "./pages/ArmaTuPizza.jsx"; // El juego nuevo
 import './App.css';
 
 function ProtectedAdminRoute({ children }) {
-    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-    
-    if (!currentUser || currentUser.role !== 'admin') {
-        return <Navigate to="/" replace />;
-    }
-    
-    return children;
+    console.log("⚠️ SEGURIDAD DESACTIVADA TEMPORALMENTE: Entrando al panel...");
+    return children; 
 }
 
 function MainPage({ User, setUser, cart, setCart, handleLoginSuccess }) {
     const [openWindow, setOpenWindow] = useState(null);
+    const navigate = useNavigate(); // <--- Hook para navegar
+
+    // Función para cerrar sesión
+    const handleLogout = () => {
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('user');
+        sessionStorage.removeItem('cart');
+        setUser(null);
+        setOpenWindow(null);
+        alert("Sesión cerrada");
+    };
 
     const pages = {
         home: <Home User={User} setUser={setUser} />,
         login: <Login 
             User={User} 
             setUser={setUser} 
-            onLoginSuccess={handleLoginSuccess}
+            onLogin={handleLoginSuccess}
             onClose={() => setOpenWindow(null)}
         />,
         menu: <Menu cart={cart} setCart={setCart} />,
@@ -47,7 +53,7 @@ function MainPage({ User, setUser, cart, setCart, handleLoginSuccess }) {
         <div className="page-wrapper">
             <header className="header">
                 <h1>
-                    <img src="pixzeleria-logo.svg" alt="Pixzelería" />
+                    <img src="/pixzeleria-logo.svg" alt="Pixzelería" style={{ maxWidth: '200px' }} />
                 </h1>
             </header>
 
@@ -56,15 +62,33 @@ function MainPage({ User, setUser, cart, setCart, handleLoginSuccess }) {
             <nav className="window">
                 <p className="window-title">Nav</p>
                 <div className="container">
-                    {Object.keys(pages).map((key) => (
-                        <button
-                            key={key}
-                            className="button"
-                            onClick={() => setOpenWindow(key)}
+                    {/* Botones Públicos */}
+                    <button className="button" onClick={() => setOpenWindow('home')}>HOME</button>
+                    <button className="button" onClick={() => setOpenWindow('menu')}>MENÚ</button>
+                    <button className="button" onClick={() => setOpenWindow('armatupizza')}>JUEGO</button>
+                    <button className="button" onClick={() => setOpenWindow('cart')}>CARRITO</button> 
+                    
+                    {/* BOTÓN SECRETO DE ADMIN TURBIO */}
+                    {User && User.role === 'ADMIN' && (
+                        <button 
+                            className="button" 
+                            style={{ backgroundColor: '#6f42c1', color: 'white', fontWeight: 'bold' }} 
+                            onClick={() => navigate('/admin')}
                         >
-                            {key === 'game' ? 'JUEGO' : key.toUpperCase()}
+                            PANEL ADMIN 🛠️
                         </button>
-                    ))}
+                    )}
+
+                    {/* Botones de Sesión */}
+                    {User ? (
+                        <button className="button" style={{color: 'red'}} onClick={handleLogout}>SALIR</button>
+                    ) : (
+                        <button className="button" onClick={() => setOpenWindow('login')}>LOGIN</button>
+                    )}
+                    
+                    {/* Botones extra */}
+                    <button className="button" onClick={() => setOpenWindow('about')}>NOSOTROS</button>
+                    <button className="button" onClick={() => setOpenWindow('contact')}>CONTACTO</button>
                 </div>
             </nav>
 
@@ -84,35 +108,25 @@ export default function App() {
     const [cart, setCart] = useState([]);
 
     useEffect(() => {
-        const users = JSON.parse(localStorage.getItem('pixeleriaUsers')) || [];
-        const adminExists = users.some(user => user.email === 'admin@pixzeleria.com');
-        
-        if (!adminExists) {
-            users.push({
-                run: '12345678-9',
-                name: 'Admin',
-                lastname: 'Principal',
-                email: 'admin@pixzeleria.com',
-                password: 'admin123',
-                role: 'admin',
-                status: 'active'
-            });
-            localStorage.setItem('pixeleriaUsers', JSON.stringify(users));
-        }
+        const savedCart = JSON.parse(sessionStorage.getItem('cart'));
+        if (savedCart) setCart(savedCart);
 
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-        if (currentUser) {
-            setUser(currentUser);
+        const token = sessionStorage.getItem('token');
+        const savedUser = JSON.parse(sessionStorage.getItem('user'));
+
+        if (token && savedUser) {
+            setUser(savedUser);
         }
     }, []);
 
-    // Función para manejar login exitoso
-    const handleLoginSuccess = (user) => {
+    const handleLoginSuccess = () => {
+        const user = JSON.parse(sessionStorage.getItem('user')); 
         setUser(user);
     };
 
     return (
-        <BrowserRouter basename="/pixzeleriaver2">
+        // Quité el basename para evitar conflictos locales, agregarlo pal GHPages
+        <BrowserRouter> 
             <Routes>
                 <Route 
                     path="/" 

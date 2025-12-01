@@ -1,203 +1,80 @@
-import React, { useState } from "react";
 import Window from "../components/Window";
 import CheckoutResult from "./CheckoutResult";
 
-export default function CartPage({ cart, setCart }) {
-    const [showCheckout, setShowCheckout] = useState(false);
-    const [orderData, setOrderData] = useState(null);
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-    const removeItem = (id) => {
-        setCart(cart.filter(item => item.id !== id));
-    };
+const CartPage = () => {
+  const navigate = useNavigate();
+  const [cartItems, setCartItems] = useState([]);
 
-    const updateQuantity = (id, amount) => {
-        setCart(cart.map(item =>
-            item.id === id
-                ? { ...item, quantity: Math.max(item.quantity + amount, 1) }
-                : item
-        ));
-    };
+  useEffect(() => {
+    const items = JSON.parse(sessionStorage.getItem('cart')) || [];
+    setCartItems(items);
+  }, []);
 
-    const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
+  const total = cartItems.reduce((acc, item) => acc + item.price, 0);
 
-    const handleCheckout = () => {
-        setOrderData({
-            items: [...cart],
-            total: total,
-            timestamp: new Date()
-        });
-        setCart([]);
-        setShowCheckout(true);
-    };
+  const handlePagar = async () => {
+    const token = sessionStorage.getItem('token');
+    
+    if (!token) {
+      alert("Debes iniciar sesión para confirmar el pedido.");
+      navigate('/login');
+      return;
+    }
 
-    const handleCloseCheckout = () => {
-        setShowCheckout(false);
-        setOrderData(null);
-    };
+    if (cartItems.length === 0) return;
 
-    return (
-        <div className="form-wrapper">
-            <h2>Carrito</h2>
+    try {
+      // Preparamos los IDs para el backend. 
+      // El backend espera: { menuPizzaIds: [1, 2, 3] }
+      const pizzaIds = cartItems.map(item => item.id);
 
-            {cart.length === 0 ? (
-                <div style={{
-                    padding: '40px 20px',
-                    textAlign: 'center',
-                    color: '#666'
-                }}>
-                    <p style={{ fontSize: '3em', margin: '0' }}>🛒</p>
-                    <p style={{ fontSize: '1.2em', margin: '10px 0' }}>
-                        Tu carrito está vacío
-                    </p>
-                    <p style={{ fontSize: '0.9em' }}>
-                        ¡Agrega algunas pizzas deliciosas!
-                    </p>
-                </div>
-            ) : (
-                <>
-                    <ul style={{ listStyle: "none", padding: 0 }}>
-                        {cart.map(({ id, name, price, quantity }) => (
-                            <li
-                                key={id}
-                                style={{
-                                    marginBottom: "12px",
-                                    padding: "12px",
-                                    border: "2px solid #000",
-                                    backgroundColor: "#fff"
-                                }}
-                            >
-                                <div style={{
-                                    display: 'flex',
-                                    justifyContent: 'space-between',
-                                    marginBottom: '8px'
-                                }}>
-                                    <strong style={{ fontSize: '1.1em' }}>{name}</strong>
-                                    <span style={{ color: '#666' }}>
-                                        ${price.toFixed(2)} c/u
-                                    </span>
-                                </div>
+      const response = await fetch('http://localhost:8080/api/v1/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}` // ¡Token JWT!
+        },
+        body: JSON.stringify({
+          menuPizzaIds: pizzaIds
+        })
+      });
 
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "space-between",
-                                        gap: "8px",
-                                        marginTop: "10px"
-                                    }}
-                                >
-                                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                                        <button
-                                            onClick={() => updateQuantity(id, -1)}
-                                            style={{
-                                                padding: '6px 12px',
-                                                border: '2px solid #000',
-                                                backgroundColor: '#f4f4f4',
-                                                cursor: 'pointer',
-                                                fontWeight: 'bold'
-                                            }}
-                                        >
-                                            −
-                                        </button>
-                                        <span style={{
-                                            minWidth: '30px',
-                                            textAlign: 'center',
-                                            fontWeight: 'bold'
-                                        }}>
-                                            {quantity}
-                                        </span>
-                                        <button
-                                            onClick={() => updateQuantity(id, +1)}
-                                            style={{
-                                                padding: '6px 12px',
-                                                border: '2px solid #000',
-                                                backgroundColor: '#f4f4f4',
-                                                cursor: 'pointer',
-                                                fontWeight: 'bold'
-                                            }}
-                                        >
-                                            +
-                                        </button>
-                                    </div>
+      if (response.ok) {
+        alert("¡Pedido Enviado a la Cocina! \nGracias por tu compra.");
+        sessionStorage.removeItem('cart'); 
+        navigate('/checkout-result'); 
+        window.location.reload(); 
+      } else {
+        alert("Error al procesar el pedido en el servidor.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Error de conexión");
+    }
+  };
 
-                                    <button
-                                        onClick={() => removeItem(id)}
-                                        style={{
-                                            padding: '6px 12px',
-                                            border: '2px solid #000',
-                                            backgroundColor: '#ff6b6b',
-                                            color: '#fff',
-                                            cursor: 'pointer',
-                                            fontWeight: 'bold'
-                                        }}
-                                    >
-                                        Eliminar
-                                    </button>
-                                </div>
+  return (
+    <div className="cart-page">
+      <h1>Tu Pedido</h1>
+      {cartItems.length === 0 ? <p>Carrito vacío :(</p> : (
+        <ul>
+          {cartItems.map((item, idx) => (
+            <li key={idx}>
+              <strong>{item.name}</strong> - ${item.price}
+              {item.description && <small> ({item.description})</small>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <h3>Total: ${total}</h3>
+      {cartItems.length > 0 && (
+        <button onClick={handlePagar}>Confirmar y Pagar</button>
+      )}
+    </div>
+  );
+};
 
-                                <div style={{
-                                    marginTop: '8px',
-                                    textAlign: 'right',
-                                    fontWeight: 'bold'
-                                }}>
-                                    Subtotal: ${(price * quantity).toFixed(2)}
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <div style={{
-                        marginTop: '20px',
-                        padding: '15px',
-                        border: '2px solid #000',
-                        backgroundColor: '#f9f9f9'
-                    }}>
-                        <div style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            fontSize: '1.3em',
-                            fontWeight: 'bold',
-                            marginBottom: '15px'
-                        }}>
-                            <span>TOTAL:</span>
-                            <span>${total.toFixed(2)}</span>
-                        </div>
-
-                        <button
-                            onClick={handleCheckout}
-                            className="pixel-button"
-                            style={{
-                                width: '100%',
-                                padding: '15px',
-                                fontSize: '1.1em',
-                                backgroundColor: '#4CAF50',
-                                color: '#fff',
-                                border: '2px solid #000',
-                                cursor: 'pointer',
-                                fontWeight: 'bold'
-                            }}
-                        >
-                            Finalizar Compra
-                        </button>
-                    </div>
-                </>
-            )}
-
-            <Window
-                title="CONFIRMACIÓN DE PEDIDO"
-                isOpen={showCheckout}
-                onClose={handleCloseCheckout}
-            >
-                {orderData && (
-                    <CheckoutResult
-                        order={orderData}
-                        onClose={handleCloseCheckout}
-                    />
-                )}
-            </Window>
-        </div>
-    );
-}
+export default CartPage;
