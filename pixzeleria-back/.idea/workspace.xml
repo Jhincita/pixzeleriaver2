@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="fa59ec8a-c541-4b2b-8a36-ea977ec2fc54" name="Changes" comment="arreglado el esquema entidad relacion . still got issues con el ingredient service" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Spring Repository" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="fixedschema" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="DONT_SYNC" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Jhincita&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Jhincita/pixzeleria-backend.git&quot;,
+    &quot;accountId&quot;: &quot;43c57213-aa94-42e3-929c-a3604cc13138&quot;
+  }
+}</component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="35vVuU8Sch9nsExe5l7BZ2QHsyG" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.PixzeleriaApplication.executor": "Run",
+    "Docker.Dockerfile.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "Spring Boot.PixzeleriaApplication.executor": "Run",
+    "git-widget-placeholder": "appmod/java-upgrade-20251201173202",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/jhinc/OneDrive/Desktop/Documents/pixzeleria/pixzeleria-back/src/main/java/com/pixzeleria/pixzeleria/dto",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\dto" />
+      <recent name="C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria" />
+      <recent name="C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\service" />
+      <recent name="C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\config" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\service" />
+      <recent name="C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\dto" />
+      <recent name="C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\controller" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Spring Boot.PixzeleriaApplication">
+    <configuration name="PixzeleriaApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="pixzeleria" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.pixzeleria.pixzeleria.PixzeleriaApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Dockerfile" type="docker-deploy" factoryName="dockerfile" temporary="true" server-name="Docker">
+      <deployment type="dockerfile">
+        <settings>
+          <option name="sourceFilePath" value="Dockerfile" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
+      <deployment type="dockerfile">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Docker.Dockerfile" />
+        <item itemvalue="Docker.Dockerfile" />
+        <item itemvalue="Docker.Dockerfile" />
+        <item itemvalue="Docker.Dockerfile" />
+        <item itemvalue="Docker.Dockerfile" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26094.121" />
+        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-IU-251.26094.121" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="fa59ec8a-c541-4b2b-8a36-ea977ec2fc54" name="Changes" comment="" />
+      <created>1763990754730</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1763990754730</updated>
+      <workItem from="1763990756054" duration="333000" />
+      <workItem from="1763991909427" duration="2326000" />
+      <workItem from="1763994292003" duration="2688000" />
+      <workItem from="1763997032853" duration="1096000" />
+      <workItem from="1764249860417" duration="3980000" />
+      <workItem from="1764255218268" duration="492000" />
+      <workItem from="1764336819803" duration="6927000" />
+      <workItem from="1764422312985" duration="3259000" />
+      <workItem from="1764530450947" duration="1594000" />
+      <workItem from="1764574124317" duration="137000" />
+      <workItem from="1764574474279" duration="5826000" />
+      <workItem from="1764581259322" duration="3438000" />
+      <workItem from="1764591543377" duration="3067000" />
+      <workItem from="1764596511869" duration="6451000" />
+      <workItem from="1764616021200" duration="20000" />
+    </task>
+    <task id="LOCAL-00001" summary="commit dle back">
+      <option name="closed" value="true" />
+      <created>1764251958502</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1764251958502</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Remove stray pixzeleria-front directory">
+      <option name="closed" value="true" />
+      <created>1764252384114</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1764252384114</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Remove stray pixzeleria-front directory">
+      <option name="closed" value="true" />
+      <created>1764252485015</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1764252485015</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Remove stray pixzeleria-front directory">
+      <option name="closed" value="true" />
+      <created>1764252513583</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1764252513583</updated>
+    </task>
+    <task id="LOCAL-00005" summary="clase abstracta Product.java">
+      <option name="closed" value="true" />
+      <created>1764253355076</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1764253355076</updated>
+    </task>
+    <task id="LOCAL-00006" summary="clase abstracta Product.java">
+      <option name="closed" value="true" />
+      <created>1764253549587</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1764253549587</updated>
+    </task>
+    <task id="LOCAL-00007" summary="clase Order.java">
+      <option name="closed" value="true" />
+      <created>1764253866648</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1764253866648</updated>
+    </task>
+    <task id="LOCAL-00008" summary="arreglado el esquema entidad relacion . still got issues con el ingredient service">
+      <option name="closed" value="true" />
+      <created>1764425565761</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1764425565761</updated>
+    </task>
+    <task id="LOCAL-00009" summary="arreglado el esquema entidad relacion . still got issues con el ingredient service">
+      <option name="closed" value="true" />
+      <created>1764600776002</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1764600776002</updated>
+    </task>
+    <task id="LOCAL-00010" summary="arreglado el esquema entidad relacion . still got issues con el ingredient service">
+      <option name="closed" value="true" />
+      <created>1764600784192</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1764600784192</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="commit dle back" />
+    <MESSAGE value="Remove stray pixzeleria-front directory" />
+    <MESSAGE value="clase abstracta Product.java" />
+    <MESSAGE value="clase Order.java" />
+    <MESSAGE value="arreglado el esquema entidad relacion . still got issues con el ingredient service" />
+    <option name="LAST_COMMIT_MESSAGE" value="arreglado el esquema entidad relacion . still got issues con el ingredient service" />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>

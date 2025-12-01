@@ -1,0 +1,430 @@
+2025-12-01T17:32:39.131Z [INFO] validate plan and setup env from plan.md file...
+2025-12-01T17:32:39.132Z [INFO] getLLMClient: validating user selected model "gpt-5-mini"
+2025-12-01T17:32:49.969Z [INFO] Model gpt-5-mini is valid
+2025-12-01T17:32:49.971Z [INFO] getLLMClient: user selected model "gpt-5-mini" is valid
+2025-12-01T17:32:49.972Z [INFO] parsing plan.md...
+2025-12-01T17:33:11.840Z [INFO] Successfully parsed plan.md to JSON:
+2025-12-01T17:33:11.841Z [INFO] {
+  "projectConfig": {
+    "name": "",
+    "dir": "C:\\Users\\jhinc\\OneDrive\\Desktop\\Documents\\pixzeleria\\pixzeleria-back",
+    "jdk": {
+      "name": "java",
+      "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.17.10-hotspot\\bin",
+      "version": "17"
+    },
+    "buildTool": {
+      "name": "mvnw",
+      "path": "C:\\Users\\jhinc\\OneDrive\\Desktop\\Documents\\pixzeleria\\pixzeleria-back",
+      "version": "",
+      "defaultOptions": ""
+    }
+  },
+  "upgradeOptions": {
+    "target": {
+      "javaVersion": "21",
+      "dependencies": [],
+      "jdk": {
+        "name": "java",
+        "path": "",
+        "version": "21"
+      }
+    },
+    "guidelines": "",
+    "workingBranch": "appmod/java-upgrade-20251201173202",
+    "runTests": true
+  }
+}
+2025-12-01T17:33:11.842Z [INFO] Project C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back is a maven project, try to get java version from pom.xml
+2025-12-01T17:33:11.842Z [INFO] Project java version: 17
+2025-12-01T17:33:11.843Z [INFO] Build tool type: mvnw
+2025-12-01T17:33:11.843Z [INFO] [Environment] Running command (Java 17): java -version
+openjdk version "17.0.17" 2025-10-21
+OpenJDK Runtime Environment Temurin-17.0.17+10 (build 17.0.17+10)
+OpenJDK 64-Bit Server VM Temurin-17.0.17+10 (build 17.0.17+10, mixed mode, sharing)
+2025-12-01T17:33:11.981Z [INFO] [JdkEnvironment] Got real Java version: 17.0.17
+2025-12-01T17:33:11.981Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.17.10-hotspot\\bin",
+  "version": "17"
+}
+2025-12-01T17:33:12.006Z [INFO] [Environment] Running command (Java 17): mvnw --version
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: C:\Users\jhinc\.m2\wrapper\dists\apache-maven-3.9.11\03d7e36a140982eea48e22c1dcac01d8862b2550b2939e09a0809bbc5182a5bc
+Java version: 17.0.17, vendor: Eclipse Adoptium, runtime: C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot
+Default locale: en_US, platform encoding: Cp1252
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+2025-12-01T17:33:12.709Z [INFO] Real build tool version: 3.9.11
+2025-12-01T17:33:12.710Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": "C:\\Users\\jhinc\\OneDrive\\Desktop\\Documents\\pixzeleria\\pixzeleria-back",
+  "version": "3.9.11"
+}
+2025-12-01T17:33:12.710Z [INFO] Project config: {
+  "name": "pixzeleria-back",
+  "dir": "C:\\Users\\jhinc\\OneDrive\\Desktop\\Documents\\pixzeleria\\pixzeleria-back",
+  "jdk": {
+    "name": "java",
+    "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.17.10-hotspot\\bin",
+    "version": "17"
+  },
+  "buildTool": {
+    "name": "mvnw",
+    "path": "C:\\Users\\jhinc\\OneDrive\\Desktop\\Documents\\pixzeleria\\pixzeleria-back",
+    "version": "3.9.11",
+    "defaultOptions": ""
+  }
+}
+2025-12-01T17:33:12.711Z [INFO] [Project pixzeleria-back]: getting Java version.
+2025-12-01T17:33:12.711Z [INFO] [Project pixzeleria-back]: reset Java version promise.
+2025-12-01T17:33:12.711Z [INFO] [MavenBuildTool] Getting Java version of C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back from pom.xml
+2025-12-01T17:33:12.711Z [INFO] [MavenBuildTool] Searching for pom.xml files in C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back
+2025-12-01T17:33:12.711Z [INFO] [MavenBuildTool] Getting all module coordinates of C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back
+2025-12-01T17:33:12.712Z [INFO] [MavenBuildTool] Getting effective POMs of C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back
+2025-12-01T17:33:12.717Z [INFO] [Environment] Running command (Java 17): mvnw help:effective-pom -Doutput=effective-pom-e42233ed-bac2-464b-a747-ac69c24d7cc6.log
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.pixzeleria:pixzeleria >----------------------
+[INFO] Building pixzeleria 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.4.1:effective-pom (default-cli) @ pixzeleria ---
+[INFO] Effective-POM written to: C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\effective-pom-e42233ed-bac2-464b-a747-ac69c24d7cc6.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.501 s
+[INFO] Finished at: 2025-12-01T14:33:16-03:00
+[INFO] ------------------------------------------------------------------------
+2025-12-01T17:33:16.564Z [INFO] [MavenBuildTool] Found pom.xml files: C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\pom.xml
+2025-12-01T17:33:16.565Z [INFO] [MavenBuildTool] Java version found in C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\pom.xml: 17
+2025-12-01T17:33:16.565Z [INFO] [Project pixzeleria-back]: got Java version: 17
+2025-12-01T17:33:16.565Z [INFO] Source Java version: 17
+2025-12-01T17:33:16.566Z [INFO] [Project pixzeleria-back]: getting dependencies promise.
+2025-12-01T17:33:16.566Z [INFO] [Project pixzeleria-back]: reset dependencies promise.
+2025-12-01T17:33:16.566Z [INFO] [Environment] Running command (Java 17): mvnw dependency:tree -B
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.pixzeleria:pixzeleria >----------------------
+[INFO] Building pixzeleria 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.6.1:tree (default-cli) @ pixzeleria ---
+[INFO] com.pixzeleria:pixzeleria:jar:0.0.1-SNAPSHOT
+[INFO] +- org.springframework.boot:spring-boot-starter-web:jar:3.3.5:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:3.3.5:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot:jar:3.3.5:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-autoconfigure:jar:3.3.5:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:3.3.5:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.5.11:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.5.11:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.23.1:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.23.1:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.16:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:2.1.1:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:2.2:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-json:jar:3.3.5:compile
+[INFO] |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.17.2:compile
+[INFO] |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.17.2:compile
+[INFO] |  |  \- com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.17.2:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:3.3.5:compile
+[INFO] |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.31:compile
+[INFO] |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.31:compile
+[INFO] |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.31:compile
+[INFO] |  +- org.springframework:spring-web:jar:6.1.14:compile
+[INFO] |  |  +- org.springframework:spring-beans:jar:6.1.14:compile
+[INFO] |  |  \- io.micrometer:micrometer-observation:jar:1.13.6:compile
+[INFO] |  |     \- io.micrometer:micrometer-commons:jar:1.13.6:compile
+[INFO] |  \- org.springframework:spring-webmvc:jar:6.1.14:compile
+[INFO] |     +- org.springframework:spring-context:jar:6.1.14:compile
+[INFO] |     \- org.springframework:spring-expression:jar:6.1.14:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa:jar:3.3.5:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-aop:jar:3.3.5:compile
+[INFO] |  |  \- org.aspectj:aspectjweaver:jar:1.9.22.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:3.3.5:compile
+[INFO] |  |  +- com.zaxxer:HikariCP:jar:5.1.0:compile
+[INFO] |  |  \- org.springframework:spring-jdbc:jar:6.1.14:compile
+[INFO] |  +- org.hibernate.orm:hibernate-core:jar:6.5.3.Final:compile
+[INFO] |  |  +- jakarta.persistence:jakarta.persistence-api:jar:3.1.0:compile
+[INFO] |  |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:compile
+[INFO] |  |  +- org.jboss.logging:jboss-logging:jar:3.5.3.Final:runtime
+[INFO] |  |  +- org.hibernate.common:hibernate-commons-annotations:jar:6.0.6.Final:runtime
+[INFO] |  |  +- io.smallrye:jandex:jar:3.1.2:runtime
+[INFO] |  |  +- com.fasterxml:classmate:jar:1.7.0:runtime
+[INFO] |  |  +- net.bytebuddy:byte-buddy:jar:1.14.19:runtime
+[INFO] |  |  +- org.glassfish.jaxb:jaxb-runtime:jar:4.0.5:runtime
+[INFO] |  |  |  \- org.glassfish.jaxb:jaxb-core:jar:4.0.5:runtime
+[INFO] |  |  |     +- org.eclipse.angus:angus-activation:jar:2.0.2:runtime
+[INFO] |  |  |     +- org.glassfish.jaxb:txw2:jar:4.0.5:runtime
+[INFO] |  |  |     \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
+[INFO] |  |  +- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
+[INFO] |  |  \- org.antlr:antlr4-runtime:jar:4.13.0:compile
+[INFO] |  +- org.springframework.data:spring-data-jpa:jar:3.3.5:compile
+[INFO] |  |  +- org.springframework.data:spring-data-commons:jar:3.3.5:compile
+[INFO] |  |  +- org.springframework:spring-orm:jar:6.1.14:compile
+[INFO] |  |  +- org.springframework:spring-tx:jar:6.1.14:compile
+[INFO] |  |  \- org.slf4j:slf4j-api:jar:2.0.16:compile
+[INFO] |  \- org.springframework:spring-aspects:jar:6.1.14:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-security:jar:3.3.5:compile
+[INFO] |  +- org.springframework:spring-aop:jar:6.1.14:compile
+[INFO] |  +- org.springframework.security:spring-security-config:jar:6.3.4:compile
+[INFO] |  \- org.springframework.security:spring-security-web:jar:6.3.4:compile
+[INFO] +- io.jsonwebtoken:jjwt-api:jar:0.11.5:compile
+[INFO] +- io.jsonwebtoken:jjwt-impl:jar:0.11.5:runtime
+[INFO] +- io.jsonwebtoken:jjwt-jackson:jar:0.11.5:runtime
+[INFO] |  \- com.fasterxml.jackson.core:jackson-databind:jar:2.17.2:compile
+[INFO] |     +- com.fasterxml.jackson.core:jackson-annotations:jar:2.17.2:compile
+[INFO] |     \- com.fasterxml.jackson.core:jackson-core:jar:2.17.2:compile
+[INFO] +- org.springdoc:springdoc-openapi-starter-webmvc-ui:jar:2.6.0:compile
+[INFO] |  +- org.springdoc:springdoc-openapi-starter-webmvc-api:jar:2.6.0:compile
+[INFO] |  |  \- org.springdoc:springdoc-openapi-starter-common:jar:2.6.0:compile
+[INFO] |  |     \- io.swagger.core.v3:swagger-core-jakarta:jar:2.2.22:compile
+[INFO] |  |        +- org.apache.commons:commons-lang3:jar:3.14.0:compile
+[INFO] |  |        +- io.swagger.core.v3:swagger-annotations-jakarta:jar:2.2.22:compile
+[INFO] |  |        +- io.swagger.core.v3:swagger-models-jakarta:jar:2.2.22:compile
+[INFO] |  |        +- jakarta.validation:jakarta.validation-api:jar:3.0.2:compile
+[INFO] |  |        \- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.17.2:compile
+[INFO] |  \- org.webjars:swagger-ui:jar:5.17.14:compile
+[INFO] +- org.postgresql:postgresql:jar:42.7.4:runtime
+[INFO] |  \- org.checkerframework:checker-qual:jar:3.42.0:runtime
+[INFO] +- org.projectlombok:lombok:jar:1.18.34:provided
+[INFO] +- org.springframework.boot:spring-boot-starter-test:jar:3.3.5:test
+[INFO] |  +- org.springframework.boot:spring-boot-test:jar:3.3.5:test
+[INFO] |  +- org.springframework.boot:spring-boot-test-autoconfigure:jar:3.3.5:test
+[INFO] |  +- com.jayway.jsonpath:json-path:jar:2.9.0:test
+[INFO] |  +- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.2:compile
+[INFO] |  |  \- jakarta.activation:jakarta.activation-api:jar:2.1.3:compile
+[INFO] |  +- net.minidev:json-smart:jar:2.5.1:test
+[INFO] |  |  \- net.minidev:accessors-smart:jar:2.5.1:test
+[INFO] |  |     \- org.ow2.asm:asm:jar:9.6:test
+[INFO] |  +- org.assertj:assertj-core:jar:3.25.3:test
+[INFO] |  +- org.awaitility:awaitility:jar:4.2.2:test
+[INFO] |  +- org.hamcrest:hamcrest:jar:2.2:test
+[INFO] |  +- org.junit.jupiter:junit-jupiter:jar:5.10.5:test
+[INFO] |  |  +- org.junit.jupiter:junit-jupiter-api:jar:5.10.5:test
+[INFO] |  |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  |  +- org.junit.platform:junit-platform-commons:jar:1.10.5:test
+[INFO] |  |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  |  +- org.junit.jupiter:junit-jupiter-params:jar:5.10.5:test
+[INFO] |  |  \- org.junit.jupiter:junit-jupiter-engine:jar:5.10.5:test
+[INFO] |  |     \- org.junit.platform:junit-platform-engine:jar:1.10.5:test
+[INFO] |  +- org.mockito:mockito-core:jar:5.11.0:test
+[INFO] |  |  +- net.bytebuddy:byte-buddy-agent:jar:1.14.19:test
+[INFO] |  |  \- org.objenesis:objenesis:jar:3.3:test
+[INFO] |  +- org.mockito:mockito-junit-jupiter:jar:5.11.0:test
+[INFO] |  +- org.skyscreamer:jsonassert:jar:1.5.3:test
+[INFO] |  |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[INFO] |  +- org.springframework:spring-core:jar:6.1.14:compile
+[INFO] |  |  \- org.springframework:spring-jcl:jar:6.1.14:compile
+[INFO] |  +- org.springframework:spring-test:jar:6.1.14:test
+[INFO] |  \- org.xmlunit:xmlunit-core:jar:2.9.1:test
+[INFO] \- org.springframework.security:spring-security-test:jar:6.3.4:test
+[INFO]    \- org.springframework.security:spring-security-core:jar:6.3.4:compile
+[INFO]       \- org.springframework.security:spring-security-crypto:jar:6.3.4:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.571 s
+[INFO] Finished at: 2025-12-01T14:33:21-03:00
+[INFO] ------------------------------------------------------------------------
+2025-12-01T17:33:21.077Z [INFO] [MavenBuildTool] Successfully got dependency tree of C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back
+2025-12-01T17:33:21.078Z [INFO] [MavenBuildTool] Getting Java version of C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back from pom.xml
+2025-12-01T17:33:21.078Z [INFO] [MavenBuildTool] Searching for pom.xml files in C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back
+2025-12-01T17:33:21.078Z [INFO] [MavenBuildTool] Found pom.xml files: C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\pom.xml
+2025-12-01T17:33:21.079Z [INFO] [MavenBuildTool] Java version found in C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\pom.xml: 17
+2025-12-01T17:33:21.079Z [INFO] validateAndUpdateTargets, targets: [object Object]
+2025-12-01T17:33:21.079Z [INFO] No target dependencies found for Spring Boot. Skipping target dependency validation
+2025-12-01T17:33:21.079Z [INFO] validateAndUpdateTargets, targets: [object Object], group:Spring Boot
+2025-12-01T17:33:21.079Z [WARN] No source dependencies found for Spring Framework. Skipping target dependency validation
+2025-12-01T17:33:21.080Z [INFO] validateAndUpdateTargets, targets: [object Object], group:Spring Framework
+2025-12-01T17:33:21.080Z [INFO] No target dependencies found for Spring Security. Skipping target dependency validation
+2025-12-01T17:33:21.080Z [INFO] validateAndUpdateTargets, targets: [object Object], group:Spring Security
+2025-12-01T17:33:21.080Z [WARN] No source dependencies found for Jakarta EE. Skipping target dependency validation
+2025-12-01T17:33:21.080Z [INFO] validateAndUpdateTargets, targets: [object Object], group:Jakarta EE
+2025-12-01T17:33:21.080Z [WARN] No source dependencies found for JUnit. Skipping target dependency validation
+2025-12-01T17:33:21.081Z [INFO] validateAndUpdateTargets, targets: [object Object], group:JUnit
+2025-12-01T17:33:21.081Z [INFO] validateAndUpdateTargets, targets: [object Object], group:Java
+2025-12-01T17:33:21.081Z [INFO] validateAndUpdateTargets, userTargets: [object Object]
+2025-12-01T17:33:21.082Z [INFO] Target Java version: 21
+2025-12-01T17:33:21.096Z [ERROR] JDK is not provided or detected for Java 21.
+2025-12-01T17:33:37.968Z [INFO] [Environment] Running command (Java 21): java -version
+openjdk version "21.0.8" 2025-07-15 LTS
+OpenJDK Runtime Environment Microsoft-11933218 (build 21.0.8+9-LTS)
+OpenJDK 64-Bit Server VM Microsoft-11933218 (build 21.0.8+9-LTS, mixed mode, sharing)
+2025-12-01T17:33:38.350Z [INFO] [JdkEnvironment] Got real Java version: 21.0.8
+2025-12-01T17:33:38.351Z [INFO] Target JDK: {"name":"java","path":"C:\\Users\\jhinc\\.jdk\\jdk-21.0.8\\bin","version":"21"}
+2025-12-01T17:33:38.351Z [INFO] Upgrade options: {
+  "workingBranch": "appmod/java-upgrade-20251201173202",
+  "runTests": true,
+  "target": {
+    "javaVersion": "21",
+    "dependencies": [
+      {
+        "name": "Java",
+        "groupId": "java",
+        "artifactId": "*",
+        "version": "21",
+        "recipes": [
+          {
+            "id": "org.openrewrite.java.migrate.UpgradeToJava21",
+            "name": "Upgrade to Java 21",
+            "description": "Migrate Java 8 to Java 21.",
+            "url": "https://docs.openrewrite.org/recipes/java/migrate/UpgradeToJava21",
+            "recipeLib": {
+              "groupId": "org.openrewrite.recipe",
+              "artifactId": "rewrite-migrate-java",
+              "version": "2.31.1",
+              "versionForGradle": "2.31.1"
+            }
+          }
+        ],
+        "supportedSources": [
+          {
+            "groupId": "java",
+            "artifactId": "*",
+            "version": ">=8 <21"
+          },
+          {
+            "name": "Java",
+            "groupId": "java",
+            "artifactId": "*",
+            "version": "11",
+            "recipes": [
+              {
+                "id": "org.openrewrite.java.migrate.Java8toJava11",
+                "name": "Upgrade to Java 11",
+                "description": "Migrate Java 8 to Java 11.",
+                "url": "https://docs.openrewrite.org/recipes/java/migrate/UpgradeToJava11",
+                "recipeLib": {
+                  "groupId": "org.openrewrite.recipe",
+                  "artifactId": "rewrite-migrate-java",
+                  "version": "2.31.1",
+                  "versionForGradle": "2.31.1"
+                }
+              }
+            ],
+            "supportedSources": [
+              {
+                "groupId": "java",
+                "artifactId": "*",
+                "version": ">=8 <11"
+              }
+            ],
+            "effects": [
+              {
+                "groupId": "java",
+                "artifactId": "*",
+                "version": "11"
+              }
+            ]
+          },
+          {
+            "name": "Java",
+            "groupId": "java",
+            "artifactId": "*",
+            "version": "17",
+            "recipes": [
+              {
+                "id": "org.openrewrite.java.migrate.UpgradeToJava17",
+                "name": "Upgrade to Java 17",
+                "description": "Migrate Java 8 to Java 17.",
+                "url": "https://docs.openrewrite.org/recipes/java/migrate/UpgradeToJava17",
+                "recipeLib": {
+                  "groupId": "org.openrewrite.recipe",
+                  "artifactId": "rewrite-migrate-java",
+                  "version": "2.31.1",
+                  "versionForGradle": "2.31.1"
+                }
+              }
+            ],
+            "supportedSources": [
+              {
+                "groupId": "java",
+                "artifactId": "*",
+                "version": ">=8 <17"
+              },
+              {
+                "name": "Java",
+                "groupId": "java",
+                "artifactId": "*",
+                "version": "11",
+                "recipes": [
+                  {
+                    "id": "org.openrewrite.java.migrate.Java8toJava11",
+                    "name": "Upgrade to Java 11",
+                    "description": "Migrate Java 8 to Java 11.",
+                    "url": "https://docs.openrewrite.org/recipes/java/migrate/UpgradeToJava11",
+                    "recipeLib": {
+                      "groupId": "org.openrewrite.recipe",
+                      "artifactId": "rewrite-migrate-java",
+                      "version": "2.31.1",
+                      "versionForGradle": "2.31.1"
+                    }
+                  }
+                ],
+                "supportedSources": [
+                  {
+                    "groupId": "java",
+                    "artifactId": "*",
+                    "version": ">=8 <11"
+                  }
+                ],
+                "effects": [
+                  {
+                    "groupId": "java",
+                    "artifactId": "*",
+                    "version": "11"
+                  }
+                ]
+              }
+            ],
+            "effects": [
+              {
+                "groupId": "java",
+                "artifactId": "*",
+                "version": "17"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "groupId": "java",
+            "artifactId": "*",
+            "version": "21"
+          }
+        ]
+      }
+    ],
+    "jdk": {
+      "name": "java",
+      "path": "C:\\Users\\jhinc\\.jdk\\jdk-21.0.8\\bin",
+      "version": "21"
+    }
+  },
+  "guidelines": ""
+}
+2025-12-01T17:33:38.351Z [INFO] Project configuration and upgrade options initialized successfully.
+2025-12-01T17:33:38.404Z [INFO] D  src/main/java/com/pixzeleria/pixzeleria/config/CorsConfig.java
+ M src/main/java/com/pixzeleria/pixzeleria/config/DataSeeder.java
+D  src/main/java/com/pixzeleria/pixzeleria/config/PasswordConfig.java
+ M src/main/java/com/pixzeleria/pixzeleria/config/SecurityConfig.java
+
+2025-12-01T17:33:38.635Z [INFO] Saved working directory and index state On mergetry: Stash changes before upgrade
+
+2025-12-01T17:33:38.745Z [INFO] There are  changed files found under "C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back"
+2025-12-01T17:33:38.745Z [INFO] There are uncommitted changes in the project before upgrading, which have been stashed according to user setting "appModernization.uncommittedChangesAction".
+2025-12-01T17:33:38.746Z [INFO] working tree is cleaned.
+2025-12-01T17:33:38.746Z [INFO] Start prechecking...
+2025-12-01T17:34:02.356Z [INFO] Precheck completed successfully.
+2025-12-01T17:34:02.427Z [INFO] mergetry
+
+2025-12-01T17:34:02.433Z [INFO] Create or reuse the working branch appmod/java-upgrade-20251201173202
+2025-12-01T17:34:02.580Z [ERROR] Switched to a new branch 'appmod/java-upgrade-20251201173202'
+
+2025-12-01T17:34:02.586Z [INFO] Switched the working branch from mergetry to appmod/java-upgrade-20251201173202
+2025-12-01T17:34:02.586Z [INFO] Git working branch is set up.
+2025-12-01T17:34:02.647Z [INFO] ba747e01306ac4de15dbcb761094113773c5ac18
+
