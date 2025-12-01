@@ -25,7 +25,7 @@ const Dashboard = ({ token }) => {
                 return acc + orderSum;
             }, 0);
 
-            // 2. Pedir Usuarios (Para el contador que te faltaba)
+            // 2. Pedir Usuarios
             const resUsers = await fetch('http://localhost:8080/api/v1/users', {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -53,21 +53,21 @@ const Dashboard = ({ token }) => {
 
   return (
     <div className="dashboard-container">
-      <h2>📊 Panel General</h2>
+      <h2>Panel General</h2>
       <p>Resumen de actividad de la Pixzelería</p>
       
       <div style={{ display: 'flex', gap: '20px', marginTop: '20px', flexWrap: 'wrap' }}>
         
         {/* Tarjeta de Pedidos */}
         <div style={cardStyle}>
-          <div style={{ fontSize: '40px', marginBottom: '10px' }}>🛍️</div>
+          <div style={{ fontSize: '40px', marginBottom: '10px' }}></div>
           <h3>Pedidos Totales</h3>
           <p style={{ fontSize: '2em', fontWeight: 'bold', margin: 0 }}>{stats.ordersCount}</p>
         </div>
 
         {/* Tarjeta de Dinero */}
         <div style={cardStyle}>
-          <div style={{ fontSize: '40px', marginBottom: '10px' }}>💰</div>
+          <div style={{ fontSize: '40px', marginBottom: '10px' }}></div>
           <h3>Ingresos Totales</h3>
           <p style={{ fontSize: '2em', fontWeight: 'bold', margin: 0, color: '#27ae60' }}>
             ${stats.salesTotal.toLocaleString('es-CL')}
@@ -76,7 +76,7 @@ const Dashboard = ({ token }) => {
 
         {/* Tarjeta de Usuarios (YA FUNCIONA) */}
         <div style={cardStyle}>
-          <div style={{ fontSize: '40px', marginBottom: '10px' }}>👥</div>
+          <div style={{ fontSize: '40px', marginBottom: '10px' }}></div>
           <h3>Usuarios Registrados</h3>
           <p style={{ fontSize: '2em', fontWeight: 'bold', margin: 0, color: '#2980b9' }}>
             {stats.usersCount}

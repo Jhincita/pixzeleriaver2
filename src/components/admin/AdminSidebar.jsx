@@ -9,11 +9,11 @@ const AdminSidebar = ({ activeSection, setActiveSection }) => {
   };
 
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: '📊' },
-    { id: 'orders', label: 'Pedidos', icon: '🛒' },
-    { id: 'products', label: 'Productos', icon: '🍕' },
-    { id: 'users', label: 'Usuarios', icon: '👥' },
-    { id: 'reports', label: 'Reportes', icon: '📈' },
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'orders', label: 'Pedidos' },
+    { id: 'products', label: 'Productos' },
+    { id: 'users', label: 'Usuarios' },
+    { id: 'reports', label: 'Reportes' },
   ];
 
   return (

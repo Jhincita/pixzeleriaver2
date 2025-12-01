@@ -17,7 +17,7 @@ const ProductsSection = ({ token }) => {
     ingredientIds: []
   });
 
-  // 1. CARGAR DATOS
+  // Cargar datos
   useEffect(() => { fetchData(); }, [token]);
 
   const fetchData = async () => {
@@ -37,7 +37,7 @@ const ProductsSection = ({ token }) => {
     finally { setLoading(false); }
   };
 
-  // 2. PREPARAR EDICIÓN
+  // Preparar edición
   const handleEdit = (pizza) => {
     setEditingPizza(pizza);
     setFormData({
@@ -54,7 +54,7 @@ const ProductsSection = ({ token }) => {
     setFormData({ name: '', price: '', stock: '', ingredientIds: [] });
   };
 
-  // 3. MANEJAR CHECKBOXES
+  // Checkboxes
   const handleCheckboxChange = (ingredientId) => {
     const currentIds = formData.ingredientIds;
     if (currentIds.includes(ingredientId)) {
@@ -64,7 +64,7 @@ const ProductsSection = ({ token }) => {
     }
   };
 
-  // 4. GUARDAR (Crear o Editar)
+  // Guardar pizza
   const handleSave = async (e) => {
     e.preventDefault();
     if (!formData.name.trim()) return alert("Nombre obligatorio");
@@ -96,7 +96,7 @@ const ProductsSection = ({ token }) => {
         });
 
         if (response.ok) {
-            alert(editingPizza ? "Pizza actualizada ✅" : "Pizza creada ✅");
+            alert(editingPizza ? "Pizza actualizada ദ്ദി◝ ⩊ ◜.ᐟ" : "Pizza creada ദ്ദി◝ ⩊ ◜.ᐟ");
             handleCancel();
             fetchData(); 
         } else {
@@ -105,7 +105,7 @@ const ProductsSection = ({ token }) => {
     } catch (error) { console.error(error); alert("Error de conexión"); }
   };
 
-  // 5. ELIMINAR
+  // Eliminar
   const handleDelete = async (id) => {
     if(!window.confirm("¿Borrar pizza?")) return;
     await fetch(`http://localhost:8080/api/v1/pizzas/${id}`, {
@@ -124,7 +124,7 @@ const ProductsSection = ({ token }) => {
       {/* FORMULARIO */}
       <div style={{marginBottom: '30px', padding:'20px', background: editingPizza ? '#fff8e1' : '#fff', border:'1px solid #ddd', borderRadius:'8px'}}>
         <h3 style={{marginTop: 0}}>
-            {editingPizza ? `✏️ Editando: ${editingPizza.name}` : '🍕 Agregar Nueva Pizza'}
+            {editingPizza ? `✏️ Editando: ${editingPizza.name}` : 'Agregar Nueva Pizza'}
         </h3>
         
         <form onSubmit={handleSave}>
@@ -197,7 +197,7 @@ const ProductsSection = ({ token }) => {
         </form>
       </div>
 
-      {/* TABLA */}
+      {/* Tabla */}
       <div className="table-responsive">
         <table className="admin-table">
           <thead>

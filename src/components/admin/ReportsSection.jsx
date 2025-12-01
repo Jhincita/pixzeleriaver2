@@ -19,18 +19,18 @@ const ReportsSection = ({ token }) => {
   return (
     <div className="section-container">
       <div className="section-header">
-        <h2>📈 Reportes de Inventario</h2>
+        <h2>Reportes de Inventario</h2>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
         
-        {/* REPORTE 1: ALERTA DE STOCK */}
+        {/* Alerta de stock*/}
         <div style={{ background: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0 2px 5px rgba(0,0,0,0.1)' }}>
           <h3 style={{ color: '#c0392b', borderBottom: '2px solid #c0392b', paddingBottom: '10px' }}>
-            🚨 Alerta: Stock Crítico (Menos de 20)
+            Alerta: Stock Crítico (Menos de 20)
           </h3>
           {lowStock.length === 0 ? (
-            <p style={{ color: 'green' }}>✅ Todo el inventario está saludable.</p>
+            <p style={{ color: 'green' }}>Todo el inventario está saludable.</p>
           ) : (
             <ul style={{ listStyle: 'none', padding: 0 }}>
               {lowStock.map(ing => (
@@ -43,7 +43,7 @@ const ReportsSection = ({ token }) => {
           )}
         </div>
 
-        {/* REPORTE 2: RESUMEN TOTAL */}
+        {/* Resumen total */}
         <div style={{ background: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0 2px 5px rgba(0,0,0,0.1)' }}>
           <h3 style={{ color: '#2980b9', borderBottom: '2px solid #2980b9', paddingBottom: '10px' }}>
             📋 Resumen de Insumos

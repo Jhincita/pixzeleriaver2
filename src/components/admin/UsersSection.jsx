@@ -10,7 +10,7 @@ const UsersSection = ({ token }) => {
     name: '', lastname: '', email: '', password: '', role: 'CLIENTE', run: '', status: 'active'
   });
 
-  // CARGAR USUARIOS
+  // Cargar usuarios
   const loadUsers = async () => {
     try {
       const response = await fetch('http://localhost:8080/api/v1/users', {
@@ -24,7 +24,7 @@ const UsersSection = ({ token }) => {
             name: u.firstName,
             lastname: u.lastName,
             email: u.username,
-            role: u.role === 'ADMIN' ? 'admin' : 'user', // Para visualización
+            role: u.role === 'ADMIN' ? 'admin' : 'user', 
             rawRole: u.role, // Guardamos el rol original del backend para el form
             status: u.status || 'active',
             run: u.run || ''
@@ -56,7 +56,7 @@ const UsersSection = ({ token }) => {
     setShowForm(true);
   };
 
-  // VALIDACIÓN EXPLÍCITA 🚨
+  // Validación explícita
   const validateForm = () => {
     if (!formData.name.trim()) { alert("Falta el Nombre"); return false; }
     if (!formData.lastname.trim()) { alert("Falta el Apellido"); return false; }
@@ -70,17 +70,17 @@ const UsersSection = ({ token }) => {
     return true;
   };
 
-  // GUARDAR (Submit)
+  // Guardar usuario
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Intentando guardar...", formData); // <--- DEBUG EN CONSOLA
+    console.log("Intentando guardar...", formData); // Mensajes de consola porque a veces falla en silencio XD
 
     if (!validateForm()) {
         console.log("Validación falló");
         return;
     }
 
-    // Preparar datos para el Backend
+    // Preparar datos para el backend
     const backendData = {
         firstName: formData.name,
         lastName: formData.lastname,
@@ -115,7 +115,7 @@ const UsersSection = ({ token }) => {
         });
 
         if (response.ok) {
-            alert(editingUser ? "Usuario actualizado ✅" : "Usuario creado ✅");
+            alert(editingUser ? "Usuario actualizado ദ്ദി◝ ⩊ ◜.ᐟ" : "Usuario creado ദ്ദി◝ ⩊ ◜.ᐟ");
             loadUsers();
             setShowForm(false);
         } else {
@@ -151,7 +151,7 @@ const UsersSection = ({ token }) => {
         <div style={{background:'#f9f9f9', padding:'20px', marginBottom:'20px', border:'1px solid #ddd'}}>
             <h3>{editingUser ? 'Editar Usuario' : 'Crear Usuario'}</h3>
             
-            {/* OJO: Agregamos onSubmit aquí explícitamente */}
+            {/* Agregamos onSubmit aquí explícitamente */}
             <form onSubmit={handleSubmit} style={{display:'grid', gap:'10px'}}>
                 <input name="name" placeholder="Nombre" value={formData.name} onChange={handleInputChange} required />
                 <input name="lastname" placeholder="Apellido" value={formData.lastname} onChange={handleInputChange} required />
@@ -176,7 +176,7 @@ const UsersSection = ({ token }) => {
                 
                 <div style={{display:'flex', gap:'10px'}}>
                     <button type="button" onClick={() => setShowForm(false)}>Cancelar</button>
-                    {/* Botón Submit EXPLÍCITO */}
+                    {/* Botón submit explícito*/}
                     <button type="submit" style={{background:'#2980b9', color:'white', cursor:'pointer'}}>Guardar</button>
                 </div>
             </form>

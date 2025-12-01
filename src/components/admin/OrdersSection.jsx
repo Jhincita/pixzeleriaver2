@@ -13,7 +13,7 @@ const OrdersSection = ({ token }) => {
       });
       if (response.ok) {
         const data = await response.json();
-        // Ordenamos por ID descendente (las nuevas primero)
+        // Ordenamos por ID descendente
         setOrders(data.sort((a, b) => b.id - a.id));
       }
     } catch (err) {
@@ -46,7 +46,7 @@ const OrdersSection = ({ token }) => {
   return (
     <div className="section-container">
       <div className="section-header">
-        <h2>📦 Gestión de Pedidos</h2>
+        <h2>Gestión de Pedidos</h2>
         <p>Historial de compras realizadas</p>
       </div>
 
@@ -72,7 +72,7 @@ const OrdersSection = ({ token }) => {
                     <div style={{fontSize:'0.8em', color:'#666'}}>{order.client?.firstName} {order.client?.lastName}</div>
                 </td>
                 
-                {/* --- DETALLE CON INGREDIENTES --- */}
+                {/* --- Detalle con ingredientes --- */}
                 <td style={{ padding: '15px' }}>
                     {order.items && order.items.map((item, idx) => (
                         <div key={idx} style={{ marginBottom: '8px', paddingBottom: '5px', borderBottom: '1px dotted #eee' }}>
@@ -82,7 +82,7 @@ const OrdersSection = ({ token }) => {
                                 {item.product ? item.product.name : "Producto Desconocido"}
                             </div>
                             
-                            {/* Lista de Ingredientes Pequeña */}
+                            {/* Lista de Ingredientes pequeña */}
                             <div style={{ fontSize: '0.85em', color: '#7f8c8d', fontStyle: 'italic', marginLeft: '25px' }}>
                                 {item.product && item.product.ingredients && item.product.ingredients.length > 0 
                                     ? item.product.ingredients.map(ing => ing.name).join(", ")
