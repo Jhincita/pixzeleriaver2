@@ -10,7 +10,6 @@ C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\ja
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\repository\PedidoRepository.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\dto\AuthenticationResponse.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\service\AuthenticationService.java
-C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\config\CorsConfig.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\controller\EmployeeController.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\service\OrderService.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\dto\PizzaDTO.java
@@ -31,7 +30,6 @@ C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\ja
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\PixzeleriaApplication.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\model\menu\Side.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\model\order\Order.java
-C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\config\WebConfig.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\service\ClientService.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\repository\OrderRepository.java
 C:\Users\jhinc\OneDrive\Desktop\Documents\pixzeleria\pixzeleria-back\src\main\java\com\pixzeleria\pixzeleria\dto\UserDTO.java

@@ -14,7 +14,6 @@ com\pixzeleria\pixzeleria\repository\PizzaRepository.class
 com\pixzeleria\pixzeleria\service\AuthenticationService.class
 com\pixzeleria\pixzeleria\dto\AuthenticationRequest.class
 com\pixzeleria\pixzeleria\repository\CategoryRepository.class
-com\pixzeleria\pixzeleria\config\CorsConfig$1.class
 com\pixzeleria\pixzeleria\dto\AuthenticationResponse$AuthenticationResponseBuilder.class
 com\pixzeleria\pixzeleria\dto\OrderRequest.class
 com\pixzeleria\pixzeleria\model\user\ClientProfile.class
@@ -28,11 +27,10 @@ com\pixzeleria\pixzeleria\config\ApplicationConfig.class
 com\pixzeleria\pixzeleria\repository\IngredientRepository.class
 com\pixzeleria\pixzeleria\config\OpenApiConfig.class
 com\pixzeleria\pixzeleria\model\order\OrderIngredient.class
-com\pixzeleria\pixzeleria\config\CorsConfig.class
 com\pixzeleria\pixzeleria\model\menu\Ingredient.class
 com\pixzeleria\pixzeleria\model\order\OrderItem.class
+com\pixzeleria\pixzeleria\controller\AuthenticationController.class
 com\pixzeleria\pixzeleria\repository\ClientProfileRepository.class
-com\pixzeleria\pixzeleria\config\WebConfig.class
 com\pixzeleria\pixzeleria\dto\IngredientDTO.class
 com\pixzeleria\pixzeleria\model\user\EmployeeProfile.class
 com\pixzeleria\pixzeleria\dto\AuthenticationRequest$AuthenticationRequestBuilder.class

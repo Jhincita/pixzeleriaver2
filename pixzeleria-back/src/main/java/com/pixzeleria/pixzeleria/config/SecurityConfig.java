@@ -30,20 +30,15 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints
+                        // Public endpoints - THESE MUST BE FIRST
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-
-
+                        .requestMatchers("/api/clients/**").permitAll()
+                        .requestMatchers("/api/pizzas/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
 
-                        // ✅ ADD THESE LINES - Allow public access to clients and pizzas
-                        .requestMatchers("/api/clients/**").permitAll()
-                        .requestMatchers("/api/pizzas/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
-
-                        // Original rules
+                        // HTTP Method specific rules
                         .requestMatchers(HttpMethod.GET, "/api/v1/orders").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/pizzas/**", "/api/v1/ingredients/**")
                         .hasAnyAuthority("VENDEDOR", "ADMIN")
@@ -51,6 +46,8 @@ public class SecurityConfig {
                         .hasAnyAuthority("VENDEDOR", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/**")
                         .hasAuthority("ADMIN")
+
+                        // Everything else requires authentication
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
@@ -62,17 +59,21 @@ public class SecurityConfig {
 
         return http.build();
     }
-
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        // Allow specific origins
-        config.setAllowedOriginPatterns(List.of("*")); // Allow all for development
+        // ✅ Use specific origins instead of "*" when using credentials
+        config.setAllowedOrigins(List.of(
+                "http://localhost:5173",
+                "http://localhost:5174",
+                "http://localhost:5175",
+                "https://pixzeleria-full-production.up.railway.app"
+        ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(List.of("*"));
-        config.setAllowCredentials(true); // Allow credentials
+        config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
