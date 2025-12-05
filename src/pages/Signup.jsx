@@ -1,5 +1,6 @@
 // src/pages/Signup.jsx
 import React, { useState, useEffect } from "react";
+import { registerUser } from "../services/api";
 
 // Datos de regiones y comunas de Chile
 const chileData = {
@@ -40,6 +41,8 @@ const chileData = {
 
 export default function Signup() {
     const [form, setForm] = useState({
+        firstName: "",
+        lastName: "",
         username: "",
         email: "",
         password: "",
@@ -65,102 +68,91 @@ export default function Signup() {
 
     const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const newErrors = {};
 
-        // Validaciones
-        if (!form.username) newErrors.username = "El nombre de usuario es obligatorio.";
-        else if (form.username.length > 100) newErrors.username = "Máximo 100 caracteres.";
-
-        if (!form.email) newErrors.email = "El email es obligatorio.";
-        else if (!isValidEmail(form.email)) newErrors.email = "Email inválido.";
-
-        if (!form.password) newErrors.password = "La contraseña es obligatoria.";
-        else if (form.password.length < 4 || form.password.length > 10)
-            newErrors.password = "Debe tener entre 4 y 10 caracteres.";
-
-        if (!form.confirmPassword) newErrors.confirmPassword = "Confirma tu contraseña.";
-        else if (form.password !== form.confirmPassword)
-            newErrors.confirmPassword = "Las contraseñas no coinciden.";
+        if (!form.firstName) newErrors.firstName = "Nombre es obligatorio.";
+        if (!form.lastName) newErrors.lastName = "Apellido es obligatorio.";
+        if (!form.username) newErrors.username = "Usuario obligatorio.";
+        if (!form.email) newErrors.email = "Email obligatorio.";
+        if (!form.password || form.password.length < 4) newErrors.password = "Mínimo 4 caracteres.";
+        if (form.password !== form.confirmPassword) newErrors.confirmPassword = "No coinciden.";
 
         setErrors(newErrors);
 
         if (Object.keys(newErrors).length === 0) {
-            // Guardar en localStorage (igual que en tu JS)
-            const users = JSON.parse(localStorage.getItem("pixeleriaUsers")) || [];
-            if (users.some(u => u.username === form.username)) {
-                setErrors({ username: "Este nombre de usuario ya está registrado" });
-                return;
-            }
-            if (users.some(u => u.email === form.email)) {
-                setErrors({ email: "Este email ya está registrado" });
-                return;
-            }
+            try {
+                const requestData = {
+                    username: form.username,
+                    password: form.password,
+                    firstName: form.firstName,
+                    lastName: form.lastName,
+                    email: form.email,
+                    role: "CLIENTE"
+                };
 
-            const newUser = { ...form, registrationDate: new Date().toISOString() };
-            users.push(newUser);
-            localStorage.setItem("pixeleriaUsers", JSON.stringify(users));
+                await registerUser(requestData);
 
-            alert("Registro exitoso. Ahora puedes iniciar sesión.");
-            window.location.href = "/"; // Redirigir
+                alert("¡Registro exitoso! Ahora eres parte de la Pixzelería ( ˶ˆᗜˆ˵ )");
+                window.location.href = "/login"; // Redirigir al login
+
+            } catch (error) {
+                console.error("Error de registro:", error);
+                if (error.response && error.response.status === 403) {
+                    setErrors({ server: "El usuario ya existe o no tienes permiso." });
+                } else {
+                    setErrors({ server: "Error al conectar con el servidor ☠️" });
+                }
+            }
         }
     };
 
     return (
-        <div className="form-wrapper" >
+        <div className="form-wrapper">
             <form className="auth-form" onSubmit={handleSubmit}>
+                
+                {/* Nuevos Campos de Nombre Real */}
                 <div className="form-group">
-                    <label>Nombre de usuario:</label>
-                    <input name="username" value={form.username} onChange={handleChange} maxLength={100} />
+                    <label>Nombre:</label>
+                    <input name="firstName" value={form.firstName} onChange={handleChange} required />
+                    <div className="error-message">{errors.firstName}</div>
+                </div>
+                <div className="form-group">
+                    <label>Apellido:</label>
+                    <input name="lastName" value={form.lastName} onChange={handleChange} required />
+                    <div className="error-message">{errors.lastName}</div>
+                </div>
+
+                {/* Campos Originales */}
+                <div className="form-group">
+                    <label>Nombre de usuario (Login):</label>
+                    <input name="username" value={form.username} onChange={handleChange} />
                     <div className="error-message">{errors.username}</div>
                 </div>
-
-                <div className="form-group">
+                
+                {/* ... Resto de tus inputs (email, password, region...) mantenlos igual ... */}
+                
+                 <div className="form-group">
                     <label>Email:</label>
                     <input name="email" type="email" value={form.email} onChange={handleChange} />
-                    <div className="error-message">{errors.email}</div>
                 </div>
-
                 <div className="form-group">
-                    <label>Contraseña (4-10 caracteres):</label>
-                    <input name="password" type="password" value={form.password} onChange={handleChange} minLength={4} maxLength={10} />
+                    <label>Contraseña:</label>
+                    <input name="password" type="password" value={form.password} onChange={handleChange} />
                     <div className="error-message">{errors.password}</div>
                 </div>
-
                 <div className="form-group">
-                    <label>Repetir contraseña:</label>
-                    <input name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange} minLength={4} maxLength={10} />
+                    <label>Confirmar:</label>
+                    <input name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange} />
                     <div className="error-message">{errors.confirmPassword}</div>
                 </div>
-
-                <div className="form-group">
-                    <label>Región:</label>
-                    <select name="region" value={form.region} onChange={handleChange}>
-                        <option value="">Selecciona una región</option>
-                        {chileData.regiones.map(r => <option key={r.id} value={r.nombre}>{r.nombre}</option>)}
-                    </select>
-                </div>
-
-                <div className="form-group">
-                    <label>Comuna:</label>
-                    <select name="comuna" value={form.comuna} onChange={handleChange} disabled={!form.region}>
-                        <option value="">{form.region ? "Selecciona una comuna" : "Primero selecciona una región"}</option>
-                        {comunas.map(c => <option key={c} value={c}>{c}</option>)}
-                    </select>
-                </div>
-
-                <div className="form-group">
-                    <label>Pizza favorita (opcional):</label>
-                    <input name="favoritePizza" value={form.favoritePizza} onChange={handleChange} maxLength={100} />
-                </div>
+                
+                {errors.server && <p style={{color: 'red', textAlign: 'center'}}>{errors.server}</p>}
 
                 <button type="submit" className="pixel-button">Registrarse</button>
             </form>
-
-            <p>
-                ¿Ya tienes cuenta? <a href="/login">Inicia sesión aquí</a>
-            </p>
+            {/* ... Link al login ... */}
         </div>
     );
 }

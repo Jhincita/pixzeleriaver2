@@ -19,6 +19,7 @@ import ArmaTuPizzaSvg from "./assets/navbar/armaTuPizza.svg";
 import BlogsSvg from "./assets/navbar/blogs.svg";
 import CartSvg from "./assets/navbar/cart.svg";
 import MenuSvg from "./assets/navbar/menu.svg";
+import AdminSvg from "./assets/navbar/login.svg";
 
 // Admin components
 import AdminLogin from "./components/auth/AdminLogin";
@@ -32,9 +33,28 @@ export default function App() {
     const [User, setUser] = useState(null);
     const [cart, setCart] = useState([]);
 
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        const username = localStorage.getItem("username");
+        const role = localStorage.getItem("role"); 
 
+        if (token && username) {
+            setUser({ username, role }); // Restauramos el usuario
+        }
+    }, []);
 
-//pages.
+    // Función para cerrar sesión
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("username");
+        localStorage.removeItem("role");
+        setUser(null);
+        setOpenWindow(null);
+        alert("¡Nos vemos pronto! ( ; ω ; )/~~~");
+        window.location.href = "/";
+    };
+
+    // Configuración de páginas
     const pages = {
         home: {
             label: "HOME",
@@ -42,17 +62,24 @@ export default function App() {
             element: <Home User={User} setUser={setUser} />,
             windowProps: {}
         },
-        login: {
-            label: "LOGIN",
-            icon: LoginSvg,
-            element: <Login User={User} setUser={setUser} />,
-            windowProps: {}
-        },
+        // LOGIN lo trataremos especial abajo
         menu: {
             label: "MENU",
             icon: MenuSvg,
             element: <Menu cart={cart} setCart={setCart} />,
             windowProps: {}
+        },
+        armatupizza: {
+            label: "ARMA TU PIZZA",
+            icon: ArmaTuPizzaSvg,
+            element: <ArmaTuPizza cart={cart} setCart={setCart} />,
+            windowProps: { width: "1200px", maxWidth: "95vw" }
+        },
+        cart: {
+            label: "CART",
+            icon: CartSvg,
+            element: <CartPage cart={cart} setCart={setCart} />,
+            windowProps: { width: "800px" }
         },
         about: {
             label: "ABOUT",
@@ -71,33 +98,20 @@ export default function App() {
             icon: BlogsSvg,
             element: <Blogs />,
             windowProps: {}
-        },
-        cart: {
-            label: "CART",
-            icon: CartSvg,
-            element: <CartPage cart={cart} setCart={setCart} />,
-            windowProps: { width: "800px" }
-        },
-        armatupizza: {
-            label: "ARMA TU PIZZA",
-            icon: ArmaTuPizzaSvg,
-            element: <ArmaTuPizza cart={cart} setCart={setCart} />,
-            windowProps: { width: "1200px", maxWidth: "95vw" }
         }
     };
 
-
-
-
     return (
-        <BrowserRouter basename="/pixzeleriaver2"> {/* ← AGREGAR ESTO */}
+        // 2. CORRECCIÓN: Quitamos el basename="/pixzeleriaver2"
+        <BrowserRouter> 
             <Routes>
                 {/* Ruta principal */}
                 <Route path="/" element={
                     <div className="page-wrapper">
                         <header className="header">
                             <h1>
-                                <img src="pixzeleria-logo.svg" alt="Pixzelería" />
+                                {/* Asegúrate de que esta imagen exista en public */}
+                                <img src="/pixzeleria-logo.svg" alt="Pixzelería" />
                             </h1>
                         </header>
 
@@ -106,6 +120,8 @@ export default function App() {
                         <nav className="window">
                             <p className="window-title">Nav</p>
                             <div className="container">
+                                
+                                {/* Renderizamos las páginas normales */}
                                 {Object.keys(pages).map((key) => (
                                     <button
                                         key={key}
@@ -117,16 +133,49 @@ export default function App() {
                                     </button>
                                 ))}
 
+                                {/* LOGICA DEL BOTÓN DE LOGIN / LOGOUT */}
+                                {User ? (
+                                    // Si hay usuario, mostramos SALIR
+                                    <button className="nav-button" onClick={handleLogout}>
+                                        <img className="nav-icon" src={LoginSvg} alt="Logout" />
+                                        <span className="nav-label" style={{color: 'red'}}>LOGOUT</span>
+                                    </button>
+                                ) : (
+                                    // Si NO hay usuario, mostramos LOGIN
+                                    <button className="nav-button" onClick={() => setOpenWindow("login")}>
+                                        <img className="nav-icon" src={LoginSvg} alt="Login" />
+                                        <span className="nav-label">LOGIN</span>
+                                    </button>
+                                )}
+
+                                {/* BOTÓN DE ADMIN (Solo si es admin o para probar pónselo a todos por ahora) */}
+                                {User && (
+                                    <button className="nav-button" onClick={() => window.location.href = "/admin"}>
+                                        <img className="nav-icon" src={AdminSvg} alt="Admin" />
+                                        <span className="nav-label">ADMIN</span>
+                                    </button>
+                                )}
+
                             </div>
                         </nav>
 
+                        {/* Ventana Modal para Login */}
                         <Window
-                            title={openWindow ? openWindow.toUpperCase() : ""}
-                            isOpen={!!openWindow}
+                            title="LOGIN"
+                            isOpen={openWindow === "login"}
                             onClose={() => setOpenWindow(null)}
-                            {...(openWindow ? pages[openWindow].windowProps : {})}
                         >
-                            {openWindow && pages[openWindow].element}
+                            <Login User={User} setUser={setUser} />
+                        </Window>
+
+                        {/* Ventana Modal Genérica para las otras páginas */}
+                        <Window
+                            title={openWindow && openWindow !== "login" ? openWindow.toUpperCase() : ""}
+                            isOpen={!!openWindow && openWindow !== "login"}
+                            onClose={() => setOpenWindow(null)}
+                            {...(openWindow && pages[openWindow] ? pages[openWindow].windowProps : {})}
+                        >
+                            {openWindow && pages[openWindow] && pages[openWindow].element}
                         </Window>
                     </div>
                 } />

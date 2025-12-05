@@ -36,6 +36,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    justify-content: center;
 }
 
 .ingredient-card {
@@ -94,8 +95,10 @@
 
 .cta-row {
     display: flex;
+    align-items: center;
     gap: 10px;
     margin-bottom: 15px;
+    justify-content: center;
 }
 
 .btn-reset,

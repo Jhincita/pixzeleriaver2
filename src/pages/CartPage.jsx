@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Window from "../components/Window";
 import CheckoutResult from "./CheckoutResult";
+import { createOrder } from "../services/api";
 
 export default function CartPage({ cart, setCart }) {
     const [showCheckout, setShowCheckout] = useState(false);
@@ -23,14 +24,34 @@ export default function CartPage({ cart, setCart }) {
         0
     );
 
-    const handleCheckout = () => {
-        setOrderData({
-            items: [...cart],
-            total: total,
-            timestamp: new Date()
-        });
-        setCart([]);
-        setShowCheckout(true);
+    const handleCheckout = async () => {
+        try {
+            const pizzaIds = [];
+            cart.forEach(item => {
+                for (let i = 0; i < item.quantity; i++) {
+                    pizzaIds.push(item.id);
+                }
+            });
+
+            const orderPayload = {
+                menuPizzaIds: pizzaIds
+            };
+
+            await createOrder(orderPayload);
+            
+            setOrderData({
+                items: [...cart],
+                total: total,
+                timestamp: new Date()
+            });
+            setCart([]);
+            setShowCheckout(true);
+            alert("¡Orden enviada a la cocina! 🔥");
+
+        } catch (error) {
+            console.error("Error al crear la orden:", error);
+            alert("Error al enviar tu pedido. ¿Estás logueado realmente o es un sueño?");
+        }
     };
 
     const handleCloseCheckout = () => {

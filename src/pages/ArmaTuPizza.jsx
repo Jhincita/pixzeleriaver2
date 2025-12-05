@@ -68,7 +68,7 @@ export default function ArmaTuPizza({ cart, setCart }) {
         const ctx = canvas.getContext("2d");
         const centerX = canvas.width / 2;
         const centerY = canvas.height / 2;
-        const radius = 150;
+        const radius = 250;
 
         ctx.imageSmoothingEnabled = false;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -228,7 +228,7 @@ export default function ArmaTuPizza({ cart, setCart }) {
 
     const addToCart = () => {
         if (ingredients.length === 0) {
-            alert("Agrega al menos un ingrediente antes de guardar tu pixza.");
+            alert("Agrega al menos un ingrediente antes de guardar tu pixza (⇀‸↼‶).");
             return;
         }
 
@@ -307,16 +307,16 @@ export default function ArmaTuPizza({ cart, setCart }) {
 
                     <div className="cta-row">
                         <button className="btn-reset" onClick={resetPizza}>
-                            Reiniciar
+                            Reiniciar ( ˶°ㅁ°) !!
                         </button>
 
                         <button className="btn-save" onClick={saveImage}>
-                            Guardar imagen
+                            Guardar imagen ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧
                         </button>
                     </div>
 
                     <button className="btn-add" onClick={addToCart}>
-                        Agregar al carrito
+                        Agregar al carrito ( ˶ˆᗜˆ˵ )
                     </button>
 
                     {ingredients.length > 0 && (

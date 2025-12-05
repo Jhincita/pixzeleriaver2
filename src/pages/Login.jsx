@@ -2,33 +2,48 @@
 import React, { useState } from "react";
 import Signup from "./Signup";
 import Window from "../components/Window";
+import { loginUser } from "../services/api";
 
 export default function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const [errors, setErrors] = useState({ username: "", password: "" });
-    const [openWindow, setOpenWindow] = useState(null); //para manejar el signuppopup
+    const [errors, setErrors] = useState({ username: "", password: "", server: "" });
+    const [openWindow, setOpenWindow] = useState(null);
 
     const renderWindowContent = () => {
         switch (openWindow) {
-            case "signup":
-                return <Signup onClose={() => setOpenWindow(null)} />;
-            default:
-                return null;
+            case "signup": return <Signup onClose={() => setOpenWindow(null)} />;
+            default: return null;
         }
     };
-    const handleSubmit = (e) => {
-        e.preventDefault();
 
-        // Simple validation example
+    const handleSubmit = async (e) => {
+        e.preventDefault();
         const newErrors = { username: "", password: "" };
-        if (!username) newErrors.username = "El nombre de usuario es obligatorio.";
-        if (!password) newErrors.password = "La contraseña es obligatoria.";
+        
+        if (!username) newErrors.username = "Requerido.";
+        if (!password) newErrors.password = "Requerido.";
         setErrors(newErrors);
 
         if (!newErrors.username && !newErrors.password) {
-            console.log("Logging in with", { username, password });
-            // Handle login logic here
+            try {
+                const response = await loginUser({ username, password });           
+                const token = response.data.token;
+                
+                // Guardamos en localStorage para que api.js lo use después
+                localStorage.setItem("token", token);
+                localStorage.setItem("username", username);
+
+                // Forzamos recarga o redirigimos al Home
+                window.location.href = "/"; 
+                
+            } catch (error) {
+                console.error("Login falló:", error);
+                setErrors({ 
+                    ...newErrors, 
+                    server: "Usuario o clave incorrectos (o server caído)" 
+                });
+            }
         }
     };
 
@@ -36,16 +51,14 @@ export default function Login() {
         <div className="form-wrapper">
             <form className="auth-form" onSubmit={handleSubmit}>
                 <div className="form-group">
-                    <label htmlFor="username">Nombre de usuario:</label>
+                    <label htmlFor="username">Usuario:</label>
                     <input
                         type="text"
                         id="username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        maxLength={100}
                         required
                     />
-                    <div className="error-message">{errors.username}</div>
                 </div>
 
                 <div className="form-group">
@@ -55,35 +68,30 @@ export default function Login() {
                         id="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        minLength={4}
-                        maxLength={10}
                         required
                     />
-                    <div className="error-message">{errors.password}</div>
                 </div>
 
-                <button type="submit" className="pixel-button">Ingresar</button>
+                {/* Mostrar error del servidor si existe */}
+                {errors.server && (
+                    <div style={{ color: "red", marginBottom: "10px", textAlign: "center" }}>
+                        {errors.server}
+                    </div>
+                )}
 
+                <button type="submit" className="pixel-button">Ingresar</button>
             </form>
 
             <p>
                 ¿No tienes cuenta?{" "}
-                <span
-                    style={{ color: "blue", cursor: "pointer" }}
-                    onClick={() => setOpenWindow("signup")}
-                >
+                <span style={{ color: "blue", cursor: "pointer" }} onClick={() => setOpenWindow("signup")}>
                     Regístrate aquí
                 </span>
             </p>
 
-            <Window
-                title={openWindow ? openWindow.toUpperCase() : ""}
-                isOpen={!!openWindow}
-                onClose={() => setOpenWindow(null)}
-            >
+            <Window title="REGISTRO" isOpen={!!openWindow} onClose={() => setOpenWindow(null)}>
                 {renderWindowContent()}
             </Window>
         </div>
-
     );
 }
